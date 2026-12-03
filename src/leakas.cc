@@ -17,8 +17,6 @@
 
 int main() {
   constexpr caeror::CaerorIndexType num_histories = 1'000'000;
-  constexpr caeror::CaerorIndexType num_z_bins = 300;
-  constexpr caeror::CaerorIndexType num_mu_bins = 100;
   constexpr double mu_c = 0.99;
   constexpr double ds_scale = 0.1;
   constexpr double azimuthal_epsilon = 1e-10;
@@ -61,9 +59,8 @@ int main() {
     particle_data(pid, vis::index::ParticleData::azi) = source_azi;
   }
 
-  const vis::UniformMesh<vis::index::Z> z_mesh(0.0, 3.0, num_z_bins);
-  const vis::UniformMesh<vis::index::Mu> mu_mesh(-1.0, 1.0, num_mu_bins);
-  vis::HistogramTallyData<vis::index::Z, vis::index::Mu> tally(resource, z_mesh, mu_mesh);
+  const vis::UniformMesh<vis::index::Z> z_mesh(0.0, 3.0, 300);
+  vis::HistogramTallyData<vis::index::Z> tally(resource, z_mesh);
   vis::Solver<azimuthal_epsilon> solver(geometry, materials, particles);
 
   std::print("Running Transport\n");
